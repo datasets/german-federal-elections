@@ -1,0 +1,973 @@
+{
+  "name": "german-federal-elections",
+  "title": "German Federal Election Results since 1949",
+  "description": "Nine in ten voters chose the CDU/CSU or SPD in 1976; in 2025 fewer than half did. Results of all 21 federal elections (Bundestag) since 1949: votes, vote share and seats by party, and turnout, for Germany, every state and every constituency.",
+  "keywords": [
+    "german federal election results",
+    "bundestag election results",
+    "bundestagswahl ergebnisse",
+    "german election results by party",
+    "german election results by constituency",
+    "bundestag seats by party",
+    "voter turnout germany",
+    "german election 2025 results",
+    "germany election history",
+    "afd spd cdu vote share"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Data Licence Germany, Attribution, Version 2.0 (dl-de/by-2-0): free to use, share and change, with credit. Not a Creative Commons licence; CC BY 4.0 is the closest standard label",
+      "path": "https://www.govdata.de/dl-de/by-2-0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Die Bundeswahlleiterin (Federal Returning Officer), Wiesbaden: eligible voters, voters, votes and seats in federal elections since 1949, by state (btw_ab49_datenbank_ergebnisse.csv)",
+      "path": "https://www.bundeswahlleiterin.de/dam/jcr/24d8e745-920d-431a-893a-12805bc7ef40/btw_ab49_datenbank_ergebnisse.csv"
+    },
+    {
+      "title": "Die Bundeswahlleiterin (Federal Returning Officer), Wiesbaden: results by constituency, 1949 to 2025 (btw_kerg.zip)",
+      "path": "https://www.bundeswahlleiterin.de/dam/jcr/ce2d2b6a-f211-4355-8eea-355c98cd4e47/btw_kerg.zip"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 1700,
+    "gate": {
+      "resources": {
+        "elections": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 21
+        },
+        "party-votes": {
+          "key": [
+            "year",
+            "vote",
+            "party"
+          ],
+          "dateField": "year"
+        },
+        "party-seats": {
+          "key": [
+            "year",
+            "party"
+          ],
+          "dateField": "year"
+        },
+        "state-turnout": {
+          "key": [
+            "year",
+            "area"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "state-votes": {
+          "key": [
+            "year",
+            "area",
+            "vote",
+            "party"
+          ],
+          "dateField": "year"
+        },
+        "constituencies": {
+          "key": [
+            "year",
+            "constituency_number"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "constituency-votes": {
+          "key": [
+            "year",
+            "constituency_number",
+            "vote",
+            "party"
+          ],
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "elections",
+      "path": "data/elections.csv",
+      "title": "Every German federal election since 1949: turnout, share of the largest parties, and seats",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Day of the election. The 2021 results include the repeat vote in parts of Berlin on 11 February 2024."
+          },
+          {
+            "name": "minimum_voting_age",
+            "type": "integer",
+            "description": "Youngest age at which people could vote."
+          },
+          {
+            "name": "eligible_voters",
+            "type": "integer",
+            "description": "People entitled to vote."
+          },
+          {
+            "name": "voters",
+            "type": "integer",
+            "description": "People who voted."
+          },
+          {
+            "name": "turnout_percent",
+            "type": "number",
+            "description": "Voters as a percentage of people entitled to vote. Calculated by DataHub."
+          },
+          {
+            "name": "valid_votes",
+            "type": "integer",
+            "description": "Valid second votes (in 1949, valid votes)."
+          },
+          {
+            "name": "invalid_votes",
+            "type": "integer",
+            "description": "Invalid second votes (in 1949, invalid votes)."
+          },
+          {
+            "name": "cdu_csu_percent",
+            "type": "number",
+            "description": "CDU and CSU added together, as a percentage of valid second votes (1949: of all valid votes). The CSU stands in Bavaria (in 1957 also in Saarland) and the CDU in the other states. Calculated by DataHub."
+          },
+          {
+            "name": "spd_percent",
+            "type": "number",
+            "description": "SPD as a percentage of valid second votes (1949: of all valid votes). Calculated by DataHub."
+          },
+          {
+            "name": "cdu_csu_spd_percent",
+            "type": "number",
+            "description": "CDU, CSU and SPD added together, as a percentage of valid second votes (1949: of all valid votes). Calculated by DataHub."
+          },
+          {
+            "name": "votes_without_seats_percent",
+            "type": "number",
+            "description": "Second votes for parties that won no seat, as a percentage of valid second votes. Blank for 1949. Calculated by DataHub."
+          },
+          {
+            "name": "parties_with_seats",
+            "type": "integer",
+            "description": "Parties that won at least one seat, leaving out independents and members sent only by West Berlin. CDU and CSU count as two. Counted by DataHub."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats in the Bundestag after the election, including the members for West Berlin before 1990."
+          },
+          {
+            "name": "west_berlin_seats",
+            "type": "integer",
+            "description": "Members for West Berlin, chosen by its parliament and not by voters. Blank from 1990."
+          },
+          {
+            "name": "women_elected",
+            "type": "integer",
+            "description": "Women among the members, including those for West Berlin before 1990."
+          }
+        ]
+      }
+    },
+    {
+      "name": "party-votes",
+      "path": "data/party-votes.csv",
+      "title": "Votes and vote share by party in every German federal election since 1949",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "vote",
+          "party"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "vote",
+            "type": "string",
+            "description": "Which vote: first (for a candidate in the constituency), second (for a party list; it decides the share of seats) or single (1949, when each person had one vote for both)."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party, under one short name for all years, as the Federal Returning Officer groups them. The Left is Die Linke in every year, also when it stood as PDS; NPD is listed under its present name, HEIMAT."
+          },
+          {
+            "name": "name_at_election",
+            "type": "string",
+            "description": "Short name the party stood under in that election."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Votes for the party in all of Germany (before 1990, West Germany without West Berlin)."
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "Percentage of the valid votes of that kind. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "party-seats",
+      "path": "data/party-seats.csv",
+      "title": "Seats in the Bundestag by party after every federal election since 1949",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "party"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party, under one short name for all years, as the Federal Returning Officer groups them. The Left is Die Linke in every year, also when it stood as PDS; NPD is listed under its present name, HEIMAT."
+          },
+          {
+            "name": "name_at_election",
+            "type": "string",
+            "description": "Short name the party stood under in that election."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats, including the members for West Berlin before 1990. FDV in 1957 is one West Berlin member; the source's web page counts that seat with the FDP."
+          },
+          {
+            "name": "constituency_seats",
+            "type": "integer",
+            "description": "Seats won directly in a constituency."
+          },
+          {
+            "name": "list_seats",
+            "type": "integer",
+            "description": "Seats filled from party lists, including the members for West Berlin before 1990."
+          },
+          {
+            "name": "seats_without_west_berlin",
+            "type": "integer",
+            "description": "Seats without the members for West Berlin. Blank from 1990, when Berlin voted like every other state."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women among the party's members, including those for West Berlin before 1990."
+          }
+        ]
+      }
+    },
+    {
+      "name": "state-turnout",
+      "path": "data/state-turnout.csv",
+      "title": "Turnout by German state, and in West and East, in every federal election since 1949",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "area"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "State, or West or East. West is the former West Germany with West Berlin; East is the former East Germany with East Berlin."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "state for one of the 16 states, region for West or East. West and East repeat the states' votes, so do not add the two types together."
+          },
+          {
+            "name": "eligible_voters",
+            "type": "integer",
+            "description": "People entitled to vote."
+          },
+          {
+            "name": "voters",
+            "type": "integer",
+            "description": "People who voted."
+          },
+          {
+            "name": "turnout_percent",
+            "type": "number",
+            "description": "Voters as a percentage of people entitled to vote. Calculated by DataHub."
+          },
+          {
+            "name": "valid_first_votes",
+            "type": "integer",
+            "description": "Valid first votes. Blank for 1949."
+          },
+          {
+            "name": "valid_second_votes",
+            "type": "integer",
+            "description": "Valid second votes. Blank for 1949."
+          },
+          {
+            "name": "valid_single_votes",
+            "type": "integer",
+            "description": "Valid votes in 1949, when each person had one vote. Blank from 1953."
+          }
+        ]
+      }
+    },
+    {
+      "name": "state-votes",
+      "path": "data/state-votes.csv",
+      "title": "Votes and vote share by party in every German state, and in West and East, since 1949",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "area",
+          "vote",
+          "party"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "State, or West or East. West is the former West Germany with West Berlin; East is the former East Germany with East Berlin."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "state for one of the 16 states, region for West or East. West and East repeat the states' votes, so do not add the two types together."
+          },
+          {
+            "name": "vote",
+            "type": "string",
+            "description": "Which vote: first (for a candidate in the constituency), second (for a party list; it decides the share of seats) or single (1949, when each person had one vote for both)."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party, under one short name for all years, as the Federal Returning Officer groups them. The Left is Die Linke in every year, also when it stood as PDS; NPD is listed under its present name, HEIMAT."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Votes for the party in the area. A party with no votes there is left out."
+          },
+          {
+            "name": "share_percent",
+            "type": "number",
+            "description": "Percentage of the area's valid votes of that kind. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "constituencies",
+      "path": "data/constituencies.csv",
+      "title": "Every constituency in every German federal election since 1949, with turnout",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "constituency_number"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "constituency_number",
+            "type": "integer",
+            "description": "Number of the constituency in that election. Numbers and borders change between elections, so the same number in two years is often a different place."
+          },
+          {
+            "name": "constituency",
+            "type": "string",
+            "description": "Name of the constituency, as written in the source file."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State the constituency is in."
+          },
+          {
+            "name": "eligible_voters",
+            "type": "integer",
+            "description": "People entitled to vote."
+          },
+          {
+            "name": "voters",
+            "type": "integer",
+            "description": "People who voted."
+          },
+          {
+            "name": "turnout_percent",
+            "type": "number",
+            "description": "Voters as a percentage of people entitled to vote. Calculated by DataHub."
+          },
+          {
+            "name": "valid_first_votes",
+            "type": "integer",
+            "description": "Valid first votes. Blank for 1949."
+          },
+          {
+            "name": "valid_second_votes",
+            "type": "integer",
+            "description": "Valid second votes. Blank for 1949."
+          },
+          {
+            "name": "valid_single_votes",
+            "type": "integer",
+            "description": "Valid votes in 1949, when each person had one vote. Blank from 1953."
+          }
+        ]
+      }
+    },
+    {
+      "name": "constituency-votes",
+      "path": "data/constituency-votes.csv",
+      "title": "Votes by party in every constituency in every German federal election since 1949",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "constituency_number",
+          "vote",
+          "party"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the election."
+          },
+          {
+            "name": "constituency_number",
+            "type": "integer",
+            "description": "Number of the constituency in that election. Numbers and borders change between elections, so the same number in two years is often a different place."
+          },
+          {
+            "name": "vote",
+            "type": "string",
+            "description": "Which vote: first (for a candidate in the constituency), second (for a party list; it decides the share of seats) or single (1949, when each person had one vote for both)."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party, under one short name for all years, as the Federal Returning Officer groups them. The Left is Die Linke in every year, also when it stood as PDS; NPD is listed under its present name, HEIMAT."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Votes for the party in the constituency. A party with no votes there is left out."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "two-largest-parties",
+      "title": "CDU/CSU and SPD took 91% of the vote in 1976 and 45% in 2025",
+      "description": "Share of second votes in federal elections (1949: the only vote). CDU/CSU adds up the CDU and its Bavarian sister party, the CSU.",
+      "resources": [
+        "elections"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "cdu_csu_spd_percent",
+              "cdu_csu_percent",
+              "spd_percent"
+            ],
+            "as": [
+              "m",
+              "raw"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.raw)",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.m == 'cdu_csu_spd_percent' ? 'CDU/CSU and SPD together' : datum.m == 'cdu_csu_percent' ? 'CDU/CSU' : 'SPD'",
+            "as": "series"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.yr == 1957 ? datum.series : datum.yr == 1976 ? datum.series + ': ' + format(datum.v, '.0f') + '%' : format(datum.v, '.0f') + '%'",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Election year",
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1949,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "axis": {
+              "title": "Share of second votes (%)"
+            },
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "series",
+              "title": "Party"
+            },
+            {
+              "field": "yr",
+              "title": "Election",
+              "format": "d"
+            },
+            {
+              "field": "v",
+              "title": "Share of votes (%)",
+              "format": ".1f"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "CDU/CSU and SPD together",
+                    "CDU/CSU",
+                    "SPD"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.series == 'CDU/CSU and SPD together'",
+                  "value": 2.6
+                },
+                "value": 1.8
+              },
+              "strokeDash": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "CDU/CSU and SPD together",
+                    "CDU/CSU",
+                    "SPD"
+                  ],
+                  "range": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      5,
+                      3
+                    ]
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'CDU/CSU and SPD together' && datum.yr == 1976"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -12,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'CDU/CSU and SPD together' && datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": 16,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'CDU/CSU' && datum.yr == 1957"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -11,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#5b626d"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'SPD' && datum.yr == 1957"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": 18,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#5b626d"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'CDU/CSU' && datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -11,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#5b626d"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.series == 'SPD' && datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": 15,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#5b626d"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "opacity": 0,
+              "size": 120
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "turnout",
+      "title": "Turnout reached 83% in 2025, the highest since 1987",
+      "description": "People who voted, as a share of everyone entitled to vote. The scale starts at 60%. West Germany only until 1987; the East first voted in 1990.",
+      "resources": [
+        "elections"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.turnout_percent)",
+            "as": "v"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.yr + ': ' + format(datum.v, '.0f') + '%'",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Election year",
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1949,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "axis": {
+              "title": "Turnout (% of people entitled to vote)"
+            },
+            "scale": {
+              "domain": [
+                60,
+                100
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Election",
+              "format": "d"
+            },
+            {
+              "field": "v",
+              "title": "Turnout (%)",
+              "format": ".1f"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.4
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1972"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": -12,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1987"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -10,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2009"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dy": 18,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -12,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "opacity": 0,
+              "size": 120
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
