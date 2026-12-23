@@ -22,3 +22,10 @@ robots.txt: none (the address returns 404). The site has no consent pop-up and s
 ## Checked
 
 Votes and seats for all parties match the tables on the source's web pages for each election from 1949 to 2009, except that the page for 1957 gives the FDP 44 seats where the file gives the FDP 43 and FDV (one West Berlin member) 1. The build also checks that constituencies add up to states, and states to the national total, for each party and election.
+
+## Sources for caveats that are not in the files
+
+- Separate 5% bars in East and West in 1990, and West Berlin's members chosen by its parliament: https://www.bundestag.de/dokumente/textarchiv/1990-12-02-gesamtdeutsche-wahl-808086
+- The bar applied state by state in 1949: https://www.bpb.de/kurz-knapp/hintergrund-aktuell/163866/60-jahre-fuenf-prozent-huerde/
+- Exemption for parties of national minorities (SSW): section 4(2) of the Federal Elections Act, https://www.gesetze-im-internet.de/bwahlg/__4.html
+- BSW's challenge to the 2025 count was rejected by the Bundestag (18 December 2025) and the Federal Constitutional Court (2 BvC 4/26, published 18 November 2026).
